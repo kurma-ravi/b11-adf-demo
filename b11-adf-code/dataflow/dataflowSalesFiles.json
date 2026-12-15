@@ -1,0 +1,84 @@
+{
+	"name": "dataflowSalesFiles",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_src_file_sales",
+						"type": "DatasetReference"
+					},
+					"name": "sourceDLSalesFile"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_sink_transformedFile",
+						"type": "DatasetReference"
+					},
+					"name": "sinkTargetFile"
+				}
+			],
+			"transformations": [
+				{
+					"name": "selectCOLS"
+				},
+				{
+					"name": "filterOrderID"
+				},
+				{
+					"name": "splitByCountry"
+				},
+				{
+					"name": "aggregateTotalSum"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          InvoiceNo as integer,",
+				"          StockCode as integer,",
+				"          Description as string,",
+				"          Quantity as integer,",
+				"          InvoiceDate as date,",
+				"          UnitPrice as float,",
+				"          CustomerID as integer,",
+				"          Country as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> sourceDLSalesFile",
+				"sourceDLSalesFile select(mapColumn(",
+				"          InvoiceNo,",
+				"          Description,",
+				"          Quantity,",
+				"          UnitPrice,",
+				"          CustomerID,",
+				"          Country",
+				"     ),",
+				"     partitionBy('hash', 1),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectCOLS",
+				"selectCOLS filter(InvoiceNo != 537669,",
+				"     partitionBy('hash', 1)) ~> filterOrderID",
+				"filterOrderID split(Country == 'United Kingdom',",
+				"     Country == 'Australia',",
+				"     Country=='Germany',",
+				"     disjoint: false,",
+				"     partitionBy('hash', 1)) ~> splitByCountry@(UK, Australia, Germany, Others)",
+				"splitByCountry@UK aggregate(groupBy(InvoiceNo),",
+				"     Total_Sales = sum(toInteger(Quantity) * toInteger(UnitPrice)),",
+				"     partitionBy('hash', 1)) ~> aggregateTotalSum",
+				"aggregateTotalSum sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkTargetFile"
+			]
+		}
+	}
+}

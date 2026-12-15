@@ -1,0 +1,13 @@
+{
+	"name": "ds_src_sql_db",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzSQLDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
