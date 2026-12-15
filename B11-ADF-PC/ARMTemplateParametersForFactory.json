@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "B11-ADF-PC"
+		},
+		"LS_AWS_S3_secretAccessKey": {
+			"value": ""
+		},
+		"LS_DL_accountKey": {
+			"value": ""
+		},
+		"LS_OnpremMySQL_password": {
+			"value": ""
+		},
+		"LS_AKV_properties_typeProperties_baseUrl": {
+			"value": "https://b11keyvault.vault.azure.net/"
+		},
+		"LS_AWS_S3_properties_typeProperties_accessKeyId": {
+			"value": "AKIA36I7PG4KERCT3P2I"
+		},
+		"LS_AzSQLDB_properties_typeProperties_server": {
+			"value": "sqldatabaseserverdec.database.windows.net"
+		},
+		"LS_AzSQLDB_properties_typeProperties_database": {
+			"value": "azureSQLDB-CI"
+		},
+		"LS_AzSQLDB_properties_typeProperties_userName": {
+			"value": "adeazuresql"
+		},
+		"LS_DL_properties_typeProperties_url": {
+			"value": "https://b11datalakestorageacct.dfs.core.windows.net/"
+		},
+		"LS_HTTP_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/"
+		},
+		"LS_OnpremMySQL_properties_typeProperties_server": {
+			"value": "127.0.0.1"
+		},
+		"LS_OnpremMySQL_properties_typeProperties_database": {
+			"value": "b11_sql_practice"
+		},
+		"LS_OnpremMySQL_properties_typeProperties_username": {
+			"value": "root"
+		}
+	}
+}
